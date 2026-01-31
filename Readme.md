@@ -24,15 +24,15 @@ This project aims to detect fake news articles by leveraging both text and image
 
 ## 🔍 Key Results
 
-| Metric              | Validation | Test     |
-|---------------------|------------|----------|
-| Accuracy            | 81.48%     | 80.87%   |
-| F1-Score            | 81.46%     | 80.77%   |
-| AUC-ROC             | 89.12%     | 91.78%   |
-| Precision           | 81.47%     | 81.12%   |
-| Recall              | 81.48%     | 80.87%   |
-| Best Val F1-Score   | **81.96%** | -        |
-| Epochs Trained      | 8          | 8450 steps |
+| Metric            | Validation | Test       |
+| ----------------- | ---------- | ---------- |
+| Accuracy          | 81.48%     | 80.87%     |
+| F1-Score          | 81.46%     | 80.77%     |
+| AUC-ROC           | 89.12%     | 91.78%     |
+| Precision         | 81.47%     | 81.12%     |
+| Recall            | 81.48%     | 80.87%     |
+| Best Val F1-Score | **81.96%** | -          |
+| Epochs Trained    | 8          | 8450 steps |
 
 > 🔗 [View Full W&B Logs](https://wandb.ai/mansidakhalee-indian-institute-of-information-technology/hammer-plus-plus-fake-news/runs/6rqu13wo)
 
@@ -53,21 +53,107 @@ Fake_News_Detection/
 ├── requirements.txt
 └── README.md
 
-
 ---
 
 ## 🚀 Setup & Training
 
-### 1. Clone the Repo
+### Prerequisites
+
+- **Python 3.9+** installed on your system
+  - [Download Python](https://www.python.org/downloads/)
+  - ⚠️ During installation, check **"Add Python to PATH"**
+- **Git** (for cloning the repository)
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/Fake_News_Detection.git
 cd Fake_News_Detection
+```
 
-## Create Virtual Environment
-venv_py311\Scripts\activate 
+### 2. Create Virtual Environment
 
-🛠 Features
+Open PowerShell and run:
+
+```powershell
+python -m venv venv
+```
+
+### 3. Activate Virtual Environment
+
+```powershell
+# For Windows PowerShell
+.\venv\Scripts\Activate.ps1
+
+# If you get permission error, run this first:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+After activation, you should see `(venv)` at the start of your terminal line.
+
+### 4. Install Dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+⏱️ This takes 5-15 minutes (it downloads PyTorch and ML libraries).
+
+### 5. Check GPU (Optional but Recommended)
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+- **True** = GPU available (faster training)
+- **False** = Will use CPU (slower but works)
+
+### 6. Run the Training Script
+
+Make sure you're in the virtual environment, then run:
+
+```powershell
+python src/train.py
+```
+
+You should see:
+
+- ✅ Progress bars for training epochs
+- ✅ Loss and accuracy metrics printing
+- ✅ Logs saved to W&B (if configured)
+
+### 7. Run Tests (Optional)
+
+```powershell
+python src/test_data.py
+```
+
+---
+
+## 🐛 Troubleshooting
+
+| Issue                  | Solution                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `Python was not found` | Install Python from [python.org](https://www.python.org/downloads/) and check "Add to PATH" |
+| `(venv) not showing`   | Run: `.\venv\Scripts\Activate.ps1`                                                          |
+| `permission denied`    | Run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`                 |
+| `ModuleNotFoundError`  | Make sure virtual environment is activated: `.\venv\Scripts\Activate.ps1`                   |
+| `CUDA out of memory`   | Edit `src/train.py` and reduce `batch_size` (line ~200)                                     |
+
+---
+
+## 📊 Training Details
+
+The training script (`src/train.py`) includes:
+
+- Multi-modal learning (text + image)
+- W&B experiment tracking
+- Early stopping to prevent overfitting
+- Image augmentation for regularization
+- Metrics: Accuracy, F1-Score, Precision, Recall, AUC-ROC
+
+## 🛠 Features
+
 ✅ Dual-modality input (text + image)
 
 ✅ Fine-tuned HAMMER++ model
@@ -94,7 +180,7 @@ AltNews Public Dataset
 
 Indian Kanoon JSON
 
-COVID-19 WHO Reports 
+COVID-19 WHO Reports
 
 📦 Future Work
 🔍 Add grounding-based manipulation localization
